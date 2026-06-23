@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a14" />
+<title>Canvas Survivor — Performance Tech Demo</title>
+
+<!-- ===== Open Graph / 소셜 공유 (낱개 주소 공유 대응) ===== -->
+<meta name="description" content="Qwen3.7 Max이(가) 구현한 뱀파이어 서바이버 스타일 캔버스 퍼포먼스 테크 데모. 동일 사양을 6개 LLM 모델이 각자 구현한 비교 프로젝트." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LLM Model Compare" />
+<meta property="og:title" content="Qwen3.7 Max — CANVAS·SURVIVORS" />
+<meta property="og:description" content="Canvas Survivor — Performance Tech Demo · 같은 TECH-DEMO 사양을 6개 LLM이 각자 구현한 비교 프로젝트 중 Qwen3.7 Max 버전. 캔버스 퍼포먼스 벤치마크." />
+<meta property="og:url" content="https://surviver-game-llm-comapre.vercel.app/qwen3.7-max/" />
+<meta property="og:image" content="https://surviver-game-llm-comapre.vercel.app/qwen3.7-max/og.png" />
+<meta property="og:image:secure_url" content="https://surviver-game-llm-comapre.vercel.app/qwen3.7-max/og.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Qwen3.7 Max — CANVAS·SURVIVORS 타이틀 카드" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Qwen3.7 Max — CANVAS·SURVIVORS" />
+<meta name="twitter:description" content="같은 사양, 다른 구현 — Qwen3.7 Max의 캔버스 퍼포먼스 테크 데모." />
+<meta name="twitter:image" content="https://surviver-game-llm-comapre.vercel.app/qwen3.7-max/og.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" aria-label="game canvas"></canvas>
+
+    <!-- ─── 좌상단 프로파일러 ─── -->
+    <aside id="profiler" aria-label="performance profiler">
+      <div><span class="lbl">FPS</span><span id="p-fps" class="val">—</span></div>
+      <div><span class="lbl">ms</span><span id="p-ms" class="val">—</span></div>
+      <div><span class="lbl">ENT</span><span id="p-ent" class="val">—</span></div>
+      <div><span class="lbl">TIME</span><span id="p-time" class="val">—</span></div>
+      <div><span class="lbl">LV / KILL</span><span id="p-lv" class="val">—</span></div>
+      <div><span class="lbl">RES</span><span id="p-res" class="val">—</span></div>
+    </aside>
+
+    <!-- ─── 시작 오버레이 ─── -->
+    <section id="overlay-start" class="overlay" aria-hidden="false">
+      <div class="panel">
+        <h1>CANVAS<br/>SURVIVOR</h1>
+        <p class="sub">Performance Tech Demo</p>
+        <p class="desc">
+          마우스 또는 터치로 이동 · 자동 사격<br/>
+          몰려드는 적을 처치하고 생존 시간을 늘려가며<br/>
+          좌상단 프로파일러로 FPS · 객체 수 · 프레임 시간을 관찰하세요.
+        </p>
+        <button id="btn-start" class="btn" autofocus>시작하기</button>
+      </div>
+    </section>
+
+    <!-- ─── 게임 오버 오버레이 ─── -->
+    <section id="overlay-end" class="overlay" aria-hidden="true" hidden>
+      <div class="panel">
+        <h1>GAME OVER</h1>
+        <ul class="stats">
+          <li><span>생존 시간</span><span id="s-time">—</span></li>
+          <li><span>처치 수</span><span id="s-kill">—</span></li>
+          <li><span>도달 레벨</span><span id="s-lv">—</span></li>
+          <li><span>최대 객체</span><span id="s-ent">—</span></li>
+          <li><span>평균 FPS</span><span id="s-fps">—</span></li>
+        </ul>
+        <button id="btn-retry" class="btn">다시하기</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

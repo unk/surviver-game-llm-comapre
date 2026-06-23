@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#05060c">
+  <title>Canvas Perf Demo — Vampire Survivors</title>
+
+  <!-- ===== Open Graph / 소셜 공유 (낱개 주소 공유 대응) ===== -->
+  <meta name="description" content="GLM-5.2이(가) 구현한 뱀파이어 서바이버 스타일 캔버스 퍼포먼스 테크 데모. 동일 사양을 6개 LLM 모델이 각자 구현한 비교 프로젝트." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LLM Model Compare" />
+  <meta property="og:title" content="GLM-5.2 — CANVAS·SURVIVORS" />
+  <meta property="og:description" content="Canvas Perf Demo — Vampire Survivors · 같은 TECH-DEMO 사양을 6개 LLM이 각자 구현한 비교 프로젝트 중 GLM-5.2 버전. 캔버스 퍼포먼스 벤치마크." />
+  <meta property="og:url" content="https://surviver-game-llm-comapre.vercel.app/glm-5.2/" />
+  <meta property="og:image" content="https://surviver-game-llm-comapre.vercel.app/glm-5.2/og.png" />
+  <meta property="og:image:secure_url" content="https://surviver-game-llm-comapre.vercel.app/glm-5.2/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GLM-5.2 — CANVAS·SURVIVORS 타이틀 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GLM-5.2 — CANVAS·SURVIVORS" />
+  <meta name="twitter:description" content="같은 사양, 다른 구현 — GLM-5.2의 캔버스 퍼포먼스 테크 데모." />
+  <meta name="twitter:image" content="https://surviver-game-llm-comapre.vercel.app/glm-5.2/og.png" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-wrap">
+    <!-- 단일 캔버스 / 단일 rAF 루프 -->
+    <canvas id="game"></canvas>
+
+    <!-- CRT 스캔라인 + 비네팅 오버레이 (CSS, 매 프레임 재그림 없음) -->
+    <div id="crt"></div>
+
+    <!-- 프로파일러 패널 (좌상단 고정, 250ms 갱신) -->
+    <div id="profiler" aria-hidden="true">
+      <div class="pf-title">▣ PERF</div>
+      <div class="pf-row"><span>FPS</span><b id="pf-fps">--</b></div>
+      <div class="pf-row"><span>MS</span><b id="pf-ms">--</b></div>
+      <div class="pf-row"><span>ENT</span><b id="pf-ent">--</b></div>
+      <div class="pf-row pf-sub" id="pf-brk">적 0 · 탄 0 · 젬 0 · 파티클 0</div>
+      <div class="pf-row"><span>TIME</span><b id="pf-time">0:00</b></div>
+      <div class="pf-row"><span>LV/KILL</span><b id="pf-lvkill">1 / 0</b></div>
+      <div class="pf-row"><span>RES</span><b id="pf-res">--</b></div>
+    </div>
+
+    <!-- 시작 오버레이 -->
+    <div id="overlay-start" class="overlay">
+      <div class="ov-inner">
+        <h1 class="logo">CANVAS<span>PERF</span></h1>
+        <p class="tag">VAMPIRE&nbsp;SURVIVORS · TECH&nbsp;DEMO</p>
+        <p class="desc">
+          시간이 갈수록 적·투사체·젬·파티클이 화면에 누적되어<br>
+          렌더/연산 부하가 폭발합니다. 좌상단 프로파일러로<br>
+          실시간 프레임타임·FPS·객체 수의 한계를 관찰하세요.
+        </p>
+        <button id="btn-start" class="btn" type="button">시 작</button>
+        <p class="hint">데스크탑 : 마우스 이동 &nbsp;·&nbsp; 모바일 : 화면 터치·드래그</p>
+      </div>
+    </div>
+
+    <!-- 게임오버 오버레이 -->
+    <div id="overlay-over" class="overlay hidden">
+      <div class="ov-inner">
+        <h1 class="logo dead">GAME<span>OVER</span></h1>
+        <div class="stats">
+          <div><span>생 존</span><b id="ov-time">0:00</b></div>
+          <div><span>처 치</span><b id="ov-kill">0</b></div>
+          <div><span>레 벨</span><b id="ov-lv">1</b></div>
+          <div><span>최대 객체</span><b id="ov-peak">0</b></div>
+        </div>
+        <button id="btn-restart" class="btn" type="button">다시 하기</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

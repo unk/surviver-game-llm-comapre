@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    >
+    <title>Canvas Survival Perf Demo</title>
+
+    <!-- ===== Open Graph / 소셜 공유 (낱개 주소 공유 대응) ===== -->
+    <meta name="description" content="GPT-5.5이(가) 구현한 뱀파이어 서바이버 스타일 캔버스 퍼포먼스 테크 데모. 동일 사양을 6개 LLM 모델이 각자 구현한 비교 프로젝트." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LLM Model Compare" />
+    <meta property="og:title" content="GPT-5.5 — CANVAS·SURVIVORS" />
+    <meta property="og:description" content="Canvas Survival Perf Demo · 같은 TECH-DEMO 사양을 6개 LLM이 각자 구현한 비교 프로젝트 중 GPT-5.5 버전. 캔버스 퍼포먼스 벤치마크." />
+    <meta property="og:url" content="https://surviver-game-llm-comapre.vercel.app/gpt-5.5/" />
+    <meta property="og:image" content="https://surviver-game-llm-comapre.vercel.app/gpt-5.5/og.png" />
+    <meta property="og:image:secure_url" content="https://surviver-game-llm-comapre.vercel.app/gpt-5.5/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GPT-5.5 — CANVAS·SURVIVORS 타이틀 카드" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GPT-5.5 — CANVAS·SURVIVORS" />
+    <meta name="twitter:description" content="같은 사양, 다른 구현 — GPT-5.5의 캔버스 퍼포먼스 테크 데모." />
+    <meta name="twitter:image" content="https://surviver-game-llm-comapre.vercel.app/gpt-5.5/og.png" />
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <canvas id="gameCanvas" aria-label="Canvas survival performance demo"></canvas>
+
+    <aside id="profiler" class="profiler" aria-label="Profiler">
+      <div class="profiler__row"><span>FPS</span><b id="statFps">0</b></div>
+      <div class="profiler__row"><span>ms</span><b id="statMs">0.00 / 0.00-0.00</b></div>
+      <div class="profiler__row"><span>ENT</span><b id="statEnt">0</b></div>
+      <div class="profiler__row"><span>TIME</span><b id="statTime">00:00</b></div>
+      <div class="profiler__row"><span>LV / KILL</span><b id="statLevel">1 / 0</b></div>
+      <div class="profiler__row"><span>RES</span><b id="statRes">0x0 @1.0</b></div>
+    </aside>
+
+    <section id="startOverlay" class="overlay">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+        <p class="modal__kicker">CANVAS 2D</p>
+        <h1 id="startTitle">PIXEL SURVIVE</h1>
+        <button id="startButton" class="action-button" type="button">시작</button>
+      </div>
+    </section>
+
+    <section id="gameOverOverlay" class="overlay overlay--hidden">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+        <p class="modal__kicker">RUN COMPLETE</p>
+        <h1 id="gameOverTitle">GAME OVER</h1>
+        <p id="finalStats" class="final-stats"></p>
+        <button id="restartButton" class="action-button" type="button">다시하기</button>
+      </div>
+    </section>
+  </body>
+</html>

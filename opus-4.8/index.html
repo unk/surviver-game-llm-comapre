@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a12" />
+  <title>Canvas Perf Demo — Survivors</title>
+
+  <!-- ===== Open Graph / 소셜 공유 (낱개 주소 공유 대응) ===== -->
+  <meta name="description" content="Claude Opus 4.8이(가) 구현한 뱀파이어 서바이버 스타일 캔버스 퍼포먼스 테크 데모. 동일 사양을 6개 LLM 모델이 각자 구현한 비교 프로젝트." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LLM Model Compare" />
+  <meta property="og:title" content="Claude Opus 4.8 — CANVAS·SURVIVORS" />
+  <meta property="og:description" content="Canvas Perf Demo — Survivors · 같은 TECH-DEMO 사양을 6개 LLM이 각자 구현한 비교 프로젝트 중 Claude Opus 4.8 버전. 캔버스 퍼포먼스 벤치마크." />
+  <meta property="og:url" content="https://surviver-game-llm-comapre.vercel.app/opus-4.8/" />
+  <meta property="og:image" content="https://surviver-game-llm-comapre.vercel.app/opus-4.8/og.png" />
+  <meta property="og:image:secure_url" content="https://surviver-game-llm-comapre.vercel.app/opus-4.8/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Claude Opus 4.8 — CANVAS·SURVIVORS 타이틀 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Claude Opus 4.8 — CANVAS·SURVIVORS" />
+  <meta name="twitter:description" content="같은 사양, 다른 구현 — Claude Opus 4.8의 캔버스 퍼포먼스 테크 데모." />
+  <meta name="twitter:image" content="https://surviver-game-llm-comapre.vercel.app/opus-4.8/og.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 게임 캔버스 -->
+  <canvas id="game"></canvas>
+
+  <!-- CRT 스캔라인 오버레이 (레트로 분위기, 렌더 비용 ~0) -->
+  <div class="crt" aria-hidden="true"></div>
+
+  <!-- 좌상단 프로파일러 패널 -->
+  <pre id="profiler" class="profiler" aria-hidden="true">FPS  --</pre>
+
+  <!-- 시작 / 게임오버 오버레이 -->
+  <div id="overlay" class="overlay">
+    <div class="panel">
+      <h1 id="title">CANVAS<span>·</span>SURVIVORS</h1>
+      <p id="subtitle">퍼포먼스 테크 데모</p>
+      <div id="stats" class="stats" hidden></div>
+      <button id="actionBtn" type="button">시작</button>
+      <p class="hint" id="hint">데스크탑: 마우스로 이동 &nbsp;·&nbsp; 모바일: 터치·드래그</p>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

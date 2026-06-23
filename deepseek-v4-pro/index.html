@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#080812">
+  <title>Canvas Perf Demo — Vampire Survivors Style</title>
+
+  <!-- ===== Open Graph / 소셜 공유 (낱개 주소 공유 대응) ===== -->
+  <meta name="description" content="DeepSeek V4 Pro이(가) 구현한 뱀파이어 서바이버 스타일 캔버스 퍼포먼스 테크 데모. 동일 사양을 6개 LLM 모델이 각자 구현한 비교 프로젝트." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LLM Model Compare" />
+  <meta property="og:title" content="DeepSeek V4 Pro — CANVAS·SURVIVORS" />
+  <meta property="og:description" content="Canvas Perf Demo — Vampire Survivors Style · 같은 TECH-DEMO 사양을 6개 LLM이 각자 구현한 비교 프로젝트 중 DeepSeek V4 Pro 버전. 캔버스 퍼포먼스 벤치마크." />
+  <meta property="og:url" content="https://surviver-game-llm-comapre.vercel.app/deepseek-v4-pro/" />
+  <meta property="og:image" content="https://surviver-game-llm-comapre.vercel.app/deepseek-v4-pro/og.png" />
+  <meta property="og:image:secure_url" content="https://surviver-game-llm-comapre.vercel.app/deepseek-v4-pro/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="DeepSeek V4 Pro — CANVAS·SURVIVORS 타이틀 카드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DeepSeek V4 Pro — CANVAS·SURVIVORS" />
+  <meta name="twitter:description" content="같은 사양, 다른 구현 — DeepSeek V4 Pro의 캔버스 퍼포먼스 테크 데모." />
+  <meta name="twitter:image" content="https://surviver-game-llm-comapre.vercel.app/deepseek-v4-pro/og.png" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Game Canvas -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Start Overlay -->
+  <div id="overlay-start" class="overlay">
+    <div class="overlay-box">
+      <h1 class="overlay-title pixel-text">DOT SURVIVOR</h1>
+      <p class="overlay-sub">Canvas Performance Tech Demo</p>
+      <button id="btn-start" class="btn pixel-text">START</button>
+      <p class="overlay-hint">Mouse / Touch to move<br>Auto-attack nearest enemy</p>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="overlay-gameover" class="overlay hidden">
+    <div class="overlay-box">
+      <h1 class="overlay-title pixel-text">GAME OVER</h1>
+      <div class="go-stats">
+        <div class="go-row"><span class="go-label">Survived</span><span id="go-time" class="go-val">0:00</span></div>
+        <div class="go-row"><span class="go-label">Kills</span><span id="go-kills" class="go-val">0</span></div>
+        <div class="go-row"><span class="go-label">Level</span><span id="go-level" class="go-val">1</span></div>
+      </div>
+      <button id="btn-restart" class="btn pixel-text">RESTART</button>
+      <p class="overlay-hint">or press SPACE</p>
+    </div>
+  </div>
+
+  <!-- Profiler Panel (top-left corner) -->
+  <div id="profiler" class="profiler hidden">
+    <div class="prof-row"><span class="prof-label">FPS</span><span id="prof-fps" class="prof-val">--</span></div>
+    <div class="prof-row"><span class="prof-label">ms</span><span id="prof-ms" class="prof-val">--</span></div>
+    <div class="prof-row"><span class="prof-label">ENT</span><span id="prof-ent" class="prof-val">--</span></div>
+    <div class="prof-row"><span class="prof-label">TIME</span><span id="prof-time" class="prof-val">--</span></div>
+    <div class="prof-row"><span class="prof-label">LV/KILL</span><span id="prof-lv" class="prof-val">--</span></div>
+    <div class="prof-row"><span class="prof-label">RES</span><span id="prof-res" class="prof-val">--</span></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
